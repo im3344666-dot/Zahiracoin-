@@ -1,0 +1,8 @@
+{
+  "name": "Zahiracoin",
+  "description": "Zahiracoin - Premium desktop-responsive and mobile-optimized application to play games, watch advertisements, mine virtual currency, and trade securely in a localized P2P marketplace.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

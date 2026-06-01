@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "balance": { "type": "number" },
+        "lastSync": { "type": "string" },
+        "isBlocked": { "type": "boolean" },
+        "role": { "type": "string" },
+        "lastCheckInDate": { "type": "string" },
+        "checkInStreak": { "type": "number" },
+        "lastCheckInTime": { "type": "string" }
+      },
+      "required": ["email", "name", "balance"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "User transaction history",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "trxId": { "type": "string" }
+      },
+      "required": ["userId", "type", "amount", "title", "date", "status"]
+    },
+    "Deposit": {
+      "title": "Deposit",
+      "description": "Deposit requests",
+      "type": "object",
+      "properties": {
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "trxId": { "type": "string" },
+        "senderAccount": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "adminHidden": { "type": "boolean" }
+      },
+      "required": ["userEmail", "amount", "status"]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Withdrawal requests",
+      "type": "object",
+      "properties": {
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "cryptoAddress": { "type": "string" },
+        "status": { "type": "string" },
+        "trxId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "adminHidden": { "type": "boolean" }
+      },
+      "required": ["userEmail", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User transaction history"
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/Deposit" },
+      "description": "All deposits"
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/Withdrawal" },
+      "description": "All withdrawals"
+    }
+  }
+}
